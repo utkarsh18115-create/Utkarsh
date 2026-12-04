@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useState } from 'react';
+import Image from 'next/image';
 import { site } from '@/content';
 import { SectionHeading } from './section-heading';
 
@@ -11,8 +12,11 @@ export function SelectedWork() {
       <div className="section-rule" />
       <SectionHeading {...site.work} />
       <div className="project-list">
-        {site.work.items.map(item => (
-          <article className="project" key={item.id} data-open={open === item.id}>
+        {site.work.items.map(item => {
+          const caseStudy = 'caseStudy' in item ? item.caseStudy : undefined;
+          const bullets = 'bullets' in item && Array.isArray(item.bullets) ? item.bullets as string[] : undefined;
+          return (
+            <article className="project" key={item.id} data-open={open === item.id}>
             <button className="project-trigger grid" aria-expanded={open === item.id} aria-controls={`preview-${item.id}`} onClick={() => setOpen(open === item.id ? null : item.id)}>
               <span className="label project-number">{item.number}</span>
               <span className="project-copy">
@@ -31,15 +35,50 @@ export function SelectedWork() {
               </span>
             </button>
             <div id={`preview-${item.id}`} hidden={open !== item.id} className="project-detail">
-              <div className="empty-preview">
-                <h3>{item.preview}</h3>
-                {item.details.map(detail => <p key={detail}>{detail}</p>)}
-                {'bullets' in item && item.bullets && <ul className="project-bullets">{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
-                <p className="label">{item.links.map((link, index) => <Fragment key={link.href}>{index > 0 && <span aria-hidden="true"> / </span>}<a href={link.href}>{link.label}</a></Fragment>)}</p>
-              </div>
+              {caseStudy ? (
+                <div className="case-study">
+                  <figure className="case-study-media">
+                    <div className="case-study-image">
+                      <Image src={caseStudy.media.src} alt={caseStudy.media.alt} fill sizes="(max-width: 599px) 100vw, 72vw" unoptimized />
+                    </div>
+                    <figcaption className="label">{caseStudy.media.caption} <a href={caseStudy.media.href}>Open source asset</a></figcaption>
+                  </figure>
+                  <div className="case-study-grid">
+                    <div className="case-study-section">
+                      <h3 className="label">Problem</h3>
+                      <p>{caseStudy.problem}</p>
+                    </div>
+                    <div className="case-study-section">
+                      <h3 className="label">What I built</h3>
+                      <p>{caseStudy.built}</p>
+                    </div>
+                    <div className="case-study-section case-study-results">
+                      <h3 className="label">Headline results</h3>
+                      <ul className="project-bullets">{caseStudy.results.map(result => <li key={result}>{result}</li>)}</ul>
+                    </div>
+                    <div className="case-study-section">
+                      <h3 className="label">What I learned / found</h3>
+                      <p>{caseStudy.learning}</p>
+                    </div>
+                    <div className="case-study-section case-study-limitations">
+                      <h3 className="label">Limitations</h3>
+                      <p>{caseStudy.limitations}</p>
+                    </div>
+                  </div>
+                  <p className="label case-study-links">{item.links.map((link, index) => <Fragment key={link.href}>{index > 0 && <span aria-hidden="true"> / </span>}<a href={link.href}>{link.label}</a></Fragment>)}</p>
+                </div>
+              ) : (
+                <div className="empty-preview">
+                  <h3>{item.preview}</h3>
+                  {item.details.map(detail => <p key={detail}>{detail}</p>)}
+                  {bullets && <ul className="project-bullets">{bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
+                  <p className="label">{item.links.map((link, index) => <Fragment key={link.href}>{index > 0 && <span aria-hidden="true"> / </span>}<a href={link.href}>{link.label}</a></Fragment>)}</p>
+                </div>
+              )}
             </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

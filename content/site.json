@@ -66,24 +66,39 @@
         "id": "litmus",
         "number": "01",
         "title": "Litmus",
-        "description": "A RAG workbench that compares retrieval strategies and checks every citation against the retrieved evidence.",
-        "stack": "Python / FastAPI / React / TypeScript / Qdrant / Docker",
+        "description": "A RAG evaluation workbench that measures whether graph and agentic retrieval earn their latency, with citations checked against retrieved evidence.",
+        "stack": "Python / FastAPI / React / Qdrant / BM25 / Docker / Ollama",
         "status": "In progress",
-        "preview": "RAG retrieval and citation evaluation",
+        "preview": "RAG retrieval and answer evaluation",
         "kind": "details",
-        "remaining": "What remains: measure dense, hybrid, and reranked retrieval, calibrate the judge against human ratings, and repair the interactive comparison view.",
         "details": [],
-        "bullets": [
-          "Built a private document question answering system that runs dense and BM25 retrieval concurrently, fuses results with Reciprocal Rank Fusion, and reranks with a cross encoder, with stage level diagnostics and visible degradation instead of silent fallback.",
-          "Implemented citation safe generation that treats model output as untrusted: it validates source handles, strips invalid citations, and refuses answers with no valid support.",
-          "Designed an evaluation harness that separates deterministic retrieval metrics from schema validated LLM judging, versions the rubric, and records failed examples explicitly.",
-          "Added configuration aware regression checks that compare only like for like runs and skip metrics without enough evidence, and enforced tenant and group access scopes inside retrieval and graph traversal.",
-          "Measured sparse BM25 retrieval at Recall@5 of 0.945 over 47 questions on my own evaluation set."
-        ],
+        "caseStudy": {
+          "problem": "RAG systems can add retrieval stages that improve a benchmark score while making the product slower or harder to reason about. The question was whether graph expansion and agentic control loops earned their cost over a strong hybrid baseline.",
+          "built": "I put Classic, Graph, and Agentic retrieval behind one FastAPI contract and kept the corpus, questions, reranking, generation, citation validation, and evaluation outputs versioned. Classic fuses dense Qdrant and sparse BM25 with Reciprocal Rank Fusion before cross-encoder reranking; Graph adds graph-linked passages; Agentic uses bounded search, fetch, and finish tools.",
+          "results": [
+            "Reranked hybrid reached Recall@10 0.941 [0.932, 0.952] and nDCG@10 0.891 [0.881, 0.900] on 1,024 questions over 9,815 paragraphs.",
+            "In the same 1,024-question run, reranking raised Hybrid RRF nDCG@10 from 0.817 [0.805, 0.829] to 0.891 [0.881, 0.900], while median latency rose from 103.0 [100.8, 105.4] ms to 1,940.4 [1,902.4, 1,979.9] ms—about 19×.",
+            "On the same 1,024 questions, Graph + reranker reached nDCG@10 0.897 [0.888, 0.905], +0.006 over reranked hybrid (paired 95% CI +0.0037 to +0.0083).",
+            "Reranked Agentic matched reranked hybrid on all 320 answerable questions; median retrieval latency was 2.08 s versus 1.94 s.",
+            "Controlled generator comparison: with the retrieval lane and ordered contexts held fixed, GPT-OSS 120B raised reranked-hybrid F1 by 37.2 percentage points over Qwen3 0.6B (paired 95% CI 31.5 to 42.9, 317 questions)."
+          ],
+          "learning": "The negative result matters: graph expansion added almost nothing over reranked hybrid, and the reranked Agentic lane matched reranked hybrid on 320 answerable questions while taking longer. The retrieval result should not absorb the separate generator-model effect.",
+          "limitations": "The benchmark uses a pinned HotpotQA distractor subset; the refusal controls are constructed unanswerable questions; the benchmark agent follows fixed rules; latency came from one local run; hosted models ran in one repeat.",
+          "media": {
+            "src": "/projects/litmus-leaderboard.jpg",
+            "alt": "Litmus evaluation leaderboard showing measured retrieval lanes",
+            "caption": "Leaderboard screenshot from the Litmus repository.",
+            "href": "https://github.com/Utkarsh4412/Litmus/blob/main/docs/images/leaderboard.jpg"
+          }
+        },
         "links": [
           {
-            "label": "GitHub",
+            "label": "Repo",
             "href": "https://github.com/Utkarsh4412/Litmus"
+          },
+          {
+            "label": "Demo GIF",
+            "href": "https://github.com/Utkarsh4412/Litmus/blob/main/docs/images/demo.gif"
           }
         ]
       },
@@ -91,25 +106,38 @@
         "id": "vaak",
         "number": "02",
         "title": "vaak",
-        "description": "A local multilingual voice AI agent that runs entirely on the user's machine, with streaming speech and interruption handling.",
-        "stack": "Python / FastRTC / FastAPI / Ollama / Faster-Whisper / Kokoro",
+        "description": "A local multilingual voice agent that turns speech into streamed answers and audio without leaving the laptop.",
+        "stack": "Python / FastAPI / Silero v6 / Moonshine / Faster-Whisper / Ollama / Kokoro / WebSocket",
         "status": "In progress",
         "preview": "Local multilingual voice AI agent",
         "kind": "details",
-        "remaining": "What remains: live end to end latency measurements with real speech, text to speech, and language models running together, spoken language identification from audio, and a decision on native Marathi speech and GPU acceleration.",
         "details": [],
-        "bullets": [
-          "Engineered a streaming speech pipeline using punctuation based sentence chunking and token generators to start synthesized audio before the language model finishes, and to halt synthesis when the caller interrupts.",
-          "Architected a multi session WebRTC audio handler using prototype cloning and nonblocking semaphores to isolate conversational state per connection and reject excess callers with a busy tone.",
-          "Designed conversational memory with a rolling queue and periodic language model summarization, with a deterministic fallback when summarization fails.",
-          "Built a dual model transcription stack, Moonshine for English and Faster Whisper for Hindi and other languages, with audio normalization, downmixing, and resampling to 16 kHz.",
-          "Containerized the stack with a multi stage Docker build, Bearer token authentication, separate liveness and readiness probes, and a shutdown hook that drains in flight turns for up to 5 seconds.",
-          "Measured standalone llama3.2:1b at 62.4 ms time to first token and 38.4 tokens per second."
-        ],
+        "caseStudy": {
+          "problem": "A voice interface needs to detect the end of speech, transcribe, generate, synthesize, and return audio quickly while keeping conversation state isolated and interruption-safe on local hardware.",
+          "built": "I built an endpoint-to-audio pipeline with Silero v6 endpointing, Moonshine or Faster-Whisper STT, an Ollama token stream, sentence chunking, Kokoro PCM, and local WebSocket transport. Each connection owns conversation history and cancellation state; shared models and capacity counters stay separate.",
+          "results": [
+            "Recorded-speech baseline: 4.62 s p50 and 5.70 s p95 from detected speech end to first audio payload; 9/9 successful measured turns.",
+            "English over 10 FLEURS clips: 7.18% STT WER, 3.08% STT CER, 4.78% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10.",
+            "Hindi over 10 clips: 60.67% STT WER and 47.94% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10.",
+            "Corrected French route over 10 clips: 15.28% STT WER and 9.72% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10."
+          ],
+          "learning": "Local streaming is measurable end-to-end, but successful turns do not imply usable multilingual quality: Hindi retains high recognition and round-trip error despite perfect acoustic language ID and complete turns. The corrected French phonemizer route is reported separately from the initial failed French run.",
+          "limitations": "The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback, and WebRTC network jitter need separate measurements. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection.",
+          "media": {
+            "src": "/projects/vaak-demo.gif",
+            "alt": "vaak recorded speech input and agent audio replay",
+            "caption": "Recorded input and agent audio replay from the vaak repository.",
+            "href": "https://github.com/Utkarsh4412/vaak/blob/main/assets/demo.gif"
+          }
+        },
         "links": [
           {
-            "label": "GitHub",
+            "label": "Repo",
             "href": "https://github.com/Utkarsh4412/vaak"
+          },
+          {
+            "label": "Demo GIF",
+            "href": "https://github.com/Utkarsh4412/vaak/blob/main/assets/demo.gif"
           }
         ]
       },
@@ -269,15 +297,15 @@
       },
       {
         "name": "AI, ML & retrieval",
-        "description": "Machine learning, NLP, information retrieval, RAG, AI evaluation, model evaluation, Sentence Transformers, TensorFlow, Keras, scikit-learn, OpenCV, Hugging Face, Ollama, Moonshine, Faster-Whisper, Kokoro."
+        "description": "Machine learning, NLP, information retrieval, RAG, AI evaluation, model evaluation, Sentence Transformers, TensorFlow, Keras, scikit-learn, OpenCV, Hugging Face, Ollama, Silero v6, Moonshine, Faster-Whisper, Kokoro."
       },
       {
         "name": "Data & search",
-        "description": "NumPy, Pandas, Matplotlib, data preprocessing, Docling, MySQL, PostgreSQL, MongoDB, ChromaDB, Elasticsearch, Qdrant."
+        "description": "NumPy, Pandas, Matplotlib, data preprocessing, Docling, MySQL, PostgreSQL, MongoDB, ChromaDB, Elasticsearch, Qdrant, BM25."
       },
       {
         "name": "Web & tools",
-        "description": "FastAPI, Flask, Node.js, React.js (JSX), FastRTC, Gradio, WebRTC, Docker, Git, VS Code, XAMPP."
+        "description": "FastAPI, Flask, Node.js, React.js (JSX), FastRTC, Gradio, WebRTC, WebSocket, Docker, Git, VS Code, XAMPP."
       },
       {
         "name": "Quantum computing",
@@ -331,7 +359,7 @@
     "copyright": "© 2026 Utkarsh Tiwari",
     "socialHref": "https://www.linkedin.com/in/utkarsh-tiwari-45813728b/",
     "github": "GitHub",
-    "githubHref": "https://github.com/Utkarsh4412",
+    "githubHref": "https://github.com/utkarsh18115-create/Utkarsh",
     "cvHref": "/Utkarsh_Tiwari_CV.pdf"
   }
 }

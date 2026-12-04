@@ -69,6 +69,17 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 .work-note { margin-top: var(--space-3); }
 .empty-preview { background: var(--paper-raised); padding: var(--space-4); }
 .empty-preview p { margin-top: var(--space-3); }
+.case-study { background: var(--paper-raised); padding: var(--space-4); }
+.case-study-media { margin: 0; }
+.case-study-image { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); }
+.case-study-image img { object-fit: contain; }
+.case-study-media figcaption { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin-top: var(--space-2); color: var(--ink-muted); }
+.case-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap); margin-top: var(--space-5); }
+.case-study-section h3 { color: var(--ink-muted); }
+.case-study-section p { margin-top: var(--space-2); }
+.case-study-results, .case-study-limitations { grid-column: 1 / -1; }
+.case-study-limitations { border-top: 1px solid var(--rule); padding-top: var(--space-3); color: var(--ink-muted); }
+.case-study-links { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); }
 .research-row { border-top: 1px solid var(--rule); padding-block: var(--space-4); }
 .research-row h3 { grid-column: span 5; }
 .research-row > div { grid-column: 7 / 12; }
@@ -138,6 +149,9 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
   .project-side { grid-column: 3 / -1; flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; align-items: end; }
   .project-action { padding-top: 0; white-space: nowrap; }
   .empty-preview { padding: var(--space-3); }
+  .case-study { padding: var(--space-3); }
+  .case-study-grid { grid-template-columns: 1fr; gap: var(--space-4); margin-top: var(--space-4); }
+  .case-study-results, .case-study-limitations { grid-column: auto; }
   .research-row h3 { grid-column: 1 / 12; }
   .research-row > div { grid-column: 1 / -1; }
   .research-mark { grid-row: 1; }
