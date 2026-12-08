@@ -27,6 +27,6 @@ The GitHub Pages workflow builds and publishes `out/` on each push to `main`. In
 
 ## Page
 
-Selected work, Experience, Research, Education, Achievements, Skills, and Now appear in numbered order. Contact follows in the footer. The Inspiration component remains hidden until its content list is populated. Availability, the CV download, and unspecified milestones are hidden while their content is unavailable. Add the CV PDF to `public/Utkarsh_Tiwari_CV.pdf`, then set `footer.cvHref` and `ui.cv` in `content/site.json`.
+Selected work, Experience, Research, Education, Achievements, Skills, and Now appear in numbered order. Contact follows in the footer. The Inspiration component remains hidden until its content list is populated. Availability, the CV download, and unspecified milestones are hidden while their content is unavailable. Add the CV PDF to `public/CV_Utkarsh_Tiwari.pdf`, then set `footer.cvHref` and `ui.cv` in `content/site.json`.
 
 All three work rows expand to show sourced details and links. There are no illustrative demos or dummy data series. The Now section retains its scroll interaction; the footer wordmark responds to a mouse and respects reduced motion.

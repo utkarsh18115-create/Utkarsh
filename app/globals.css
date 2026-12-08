@@ -54,6 +54,7 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 .project-copy > .label { margin-top: var(--space-2); }
 .project-description { font-size: 1rem; max-width: 50ch; }
 .project-bullets { margin: var(--space-2) 0 0; padding-left: 1.2em; max-width: 62ch; font-size: 1rem; }
+.project-bullets:first-child { margin-top: 0; }
 .project-bullets li + li { margin-top: var(--space-2); }
 .project-side { grid-column: 10 / -1; display: flex; align-items: flex-end; flex-direction: column; gap: var(--space-2); text-align: right; }
 .status { white-space: nowrap; }

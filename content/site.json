@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Utkarsh Tiwari - AI systems & quantum research",
-    "description": "Final year Electronics and Computer Science student and HPC-Quantum Computing Research Fellow at C-DAC. Work in retrieval, local voice AI, and hybrid quantum-classical computing."
+    "title": "Utkarsh Sarvjeet Tiwari — AI/ML & Systems Engineer",
+    "description": "AI/ML & Systems Engineer building production RAG evaluation harnesses, real-time offline voice agents, hybrid retrieval pipelines, and HPC/Quantum-Chemistry simulation workflows."
   },
   "ui": {
     "skip": "Skip to content",
     "navigation": "Main navigation",
-    "previewLabel": "Research / Engineering",
-    "placeholder": "Utkarsh Tiwari",
+    "previewLabel": "AI/ML & Systems / HPC-Quantum",
+    "placeholder": "Utkarsh Sarvjeet Tiwari",
     "close": "Close preview",
     "open": "Preview",
     "index": "Index",
@@ -36,7 +36,7 @@
       },
       {
         "label": "CV",
-        "href": "/Utkarsh_Tiwari_CV.pdf"
+        "href": "/CV_Utkarsh_Tiwari.pdf"
       },
       {
         "label": "Contact",
@@ -45,55 +45,53 @@
     ]
   },
   "hero": {
-    "eyebrow": "AI / NLP / Information retrieval / Quantum computing",
+    "eyebrow": "AI/ML & Systems Engineer",
     "lines": [
-      "Retrieval, NLP and AI systems.",
-      "Quantum machine learning research."
+      "RAG, voice AI & retrieval.",
+      "HPC & quantum workflows."
     ],
-    "description": "Final year B.Tech student working on retrieval, evaluation, and local AI systems, and a research fellow in hybrid quantum classical computing at C-DAC.",
+    "description": "Building production RAG evaluation harnesses, real-time offline voice agents, hybrid retrieval pipelines, and HPC/Quantum-Chemistry simulation workflows.",
     "location": "Panvel, Navi Mumbai, India",
     "availability": "",
-    "footnote": "Electronics and Computer Science / Class of 2027",
+    "footnote": "B.Tech Electronics and Computer Science Engineering / Class of 2027",
     "scroll": "Explore the work"
   },
   "work": {
     "number": "01",
     "title": "Selected work",
-    "intro": "Retrieval evaluation, local voice AI, and a team research project in mineral anomaly detection.",
+    "intro": "Featured RAG evaluation and offline voice AI systems, plus mineral anomaly detection research.",
     "previewNote": "",
     "items": [
       {
         "id": "litmus",
         "number": "01",
-        "title": "Litmus",
-        "description": "A RAG evaluation workbench that measures whether graph and agentic retrieval earn their latency, with citations checked against retrieved evidence.",
-        "stack": "Python / FastAPI / React / Qdrant / BM25 / Docker / Ollama",
-        "status": "In progress",
-        "preview": "RAG retrieval and answer evaluation",
+        "title": "Litmus: RAG Evaluation Platform",
+        "description": "Reproducible RAG evaluation platform benchmarking 8 retrieval pipelines on 1,024 HotpotQA questions over a 9,815-paragraph corpus with paired bootstrap 95% confidence intervals and a regression gate.",
+        "stack": "Python / FastAPI / React / Qdrant / Docker",
+        "status": "Shipped",
+        "preview": "RAG Evaluation Platform",
         "kind": "details",
         "details": [],
         "caseStudy": {
-          "problem": "RAG systems can add retrieval stages that improve a benchmark score while making the product slower or harder to reason about. The question was whether graph expansion and agentic control loops earned their cost over a strong hybrid baseline.",
-          "built": "I put Classic, Graph, and Agentic retrieval behind one FastAPI contract and kept the corpus, questions, reranking, generation, citation validation, and evaluation outputs versioned. Classic fuses dense Qdrant and sparse BM25 with Reciprocal Rank Fusion before cross-encoder reranking; Graph adds graph-linked passages; Agentic uses bounded search, fetch, and finish tools.",
+          "problem": "Measuring whether added retrieval stages such as cross-encoder reranking or graph expansion earn their latency cost over strong baselines, while eliminating unreliable LLM-judge scoring.",
+          "built": "Architected a reproducible RAG evaluation platform benchmarking 8 retrieval pipelines on 1,024 HotpotQA questions over a 9,815-paragraph corpus, with checkpointed runs, paired bootstrap 95% confidence intervals, and a regression gate on nDCG@10 and Recall@10.",
           "results": [
-            "Reranked hybrid reached Recall@10 0.941 [0.932, 0.952] and nDCG@10 0.891 [0.881, 0.900] on 1,024 questions over 9,815 paragraphs.",
-            "In the same 1,024-question run, reranking raised Hybrid RRF nDCG@10 from 0.817 [0.805, 0.829] to 0.891 [0.881, 0.900], while median latency rose from 103.0 [100.8, 105.4] ms to 1,940.4 [1,902.4, 1,979.9] ms—about 19×.",
-            "On the same 1,024 questions, Graph + reranker reached nDCG@10 0.897 [0.888, 0.905], +0.006 over reranked hybrid (paired 95% CI +0.0037 to +0.0083).",
-            "Reranked Agentic matched reranked hybrid on all 320 answerable questions; median retrieval latency was 2.08 s versus 1.94 s.",
-            "Controlled generator comparison: with the retrieval lane and ordered contexts held fixed, GPT-OSS 120B raised reranked-hybrid F1 by 37.2 percentage points over Qwen3 0.6B (paired 95% CI 31.5 to 42.9, 317 questions)."
+            "Benchmarked 8 retrieval pipelines on 1,024 HotpotQA questions over a 9,815-paragraph corpus with checkpointed runs, paired bootstrap 95% confidence intervals, and a regression gate on nDCG@10 and Recall@10.",
+            "Quantified the quality–latency trade-off of cross-encoder reranking (nDCG@10 0.817 → 0.891, 95% CI +0.065 to +0.083) at ~19x median latency; showed graph expansion added only +0.006 nDCG@10.",
+            "Reached 65% token F1 (95% CI 60.3–70.0) on 320 questions with a free hosted 120B model over reranked retrieval; corrected an LLM-judge failure mode that wrongly rejected 30 of 487 exact matches."
           ],
-          "learning": "The negative result matters: graph expansion added almost nothing over reranked hybrid, and the reranked Agentic lane matched reranked hybrid on 320 answerable questions while taking longer. The retrieval result should not absorb the separate generator-model effect.",
-          "limitations": "The benchmark uses a pinned HotpotQA distractor subset; the refusal controls are constructed unanswerable questions; the benchmark agent follows fixed rules; latency came from one local run; hosted models ran in one repeat.",
+          "learning": "Cross-encoder reranking drove significant retrieval gains (+0.065 to +0.083 nDCG@10) at ~19x median latency, whereas graph expansion added only +0.006 nDCG@10. Auditing judge outputs uncovered an LLM-judge failure mode rejecting 30 of 487 exact matches.",
+          "limitations": "Retrieval benchmark runs on 1,024 HotpotQA questions over a 9,815-paragraph corpus; end-to-end generation is evaluated on 320 questions with a free hosted 120B model.",
           "media": {
             "src": "/projects/litmus-leaderboard.jpg",
-            "alt": "Litmus evaluation leaderboard showing measured retrieval lanes",
+            "alt": "Litmus evaluation leaderboard showing measured retrieval pipelines",
             "caption": "Leaderboard screenshot from the Litmus repository.",
             "href": "https://github.com/Utkarsh4412/Litmus/blob/main/docs/images/leaderboard.jpg"
           }
         },
         "links": [
           {
-            "label": "Repo",
+            "label": "GitHub",
             "href": "https://github.com/Utkarsh4412/Litmus"
           },
           {
@@ -105,34 +103,33 @@
       {
         "id": "vaak",
         "number": "02",
-        "title": "vaak",
-        "description": "A local multilingual voice agent that turns speech into streamed answers and audio without leaving the laptop.",
-        "stack": "Python / FastAPI / Silero v6 / Moonshine / Faster-Whisper / Ollama / Kokoro / WebSocket",
-        "status": "In progress",
-        "preview": "Local multilingual voice AI agent",
+        "title": "vaak: Local Multilingual Voice Agent",
+        "description": "Fully offline, full-duplex voice agent engineered for a 4 GB laptop GPU with per-stage timestamps, sub-second barge-in cancellation, and a reproducible multilingual WER harness.",
+        "stack": "Python / FastRTC / Ollama / Faster-Whisper / Kokoro / Docker",
+        "status": "Shipped",
+        "preview": "Local Multilingual Voice Agent",
         "kind": "details",
         "details": [],
         "caseStudy": {
-          "problem": "A voice interface needs to detect the end of speech, transcribe, generate, synthesize, and return audio quickly while keeping conversation state isolated and interruption-safe on local hardware.",
-          "built": "I built an endpoint-to-audio pipeline with Silero v6 endpointing, Moonshine or Faster-Whisper STT, an Ollama token stream, sentence chunking, Kokoro PCM, and local WebSocket transport. Each connection owns conversation history and cancellation state; shared models and capacity counters stay separate.",
+          "problem": "Delivering responsive, full-duplex multilingual voice conversations completely offline on a 4 GB laptop GPU, with reliable barge-in interruption and strict output-preservation verification.",
+          "built": "Built a fully offline, full-duplex voice agent for a 4 GB laptop GPU using FastRTC, Ollama, Faster-Whisper, Kokoro, and Docker, adding timestamps at every stage from endpointing to first audio byte and engineering speech-onset cancellation with queued-audio clearing.",
           "results": [
-            "Recorded-speech baseline: 4.62 s p50 and 5.70 s p95 from detected speech end to first audio payload; 9/9 successful measured turns.",
-            "English over 10 FLEURS clips: 7.18% STT WER, 3.08% STT CER, 4.78% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10.",
-            "Hindi over 10 clips: 60.67% STT WER and 47.94% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10.",
-            "Corrected French route over 10 clips: 15.28% STT WER and 9.72% TTS round-trip WER; acoustic ID 10/10 and complete turns 10/10."
+            "Completed 9/9 isolated offline turns on a 4 GB laptop GPU at 1,533 MiB peak VRAM, with timestamps recorded at every stage from endpointing to first audio byte.",
+            "Cut barge-in stop time from >5 s to ~0.9 s (p95) via speech-onset cancellation and queued-audio clearing, verified with device-clock playback timestamps.",
+            "Built a reproducible evaluation harness on held-out public speech: 7.2% English WER and 15.3% French WER, with Hindi (60.7% WER) flagged experimental."
           ],
-          "learning": "Local streaming is measurable end-to-end, but successful turns do not imply usable multilingual quality: Hindi retains high recognition and round-trip error despite perfect acoustic language ID and complete turns. The corrected French phonemizer route is reported separately from the initial failed French run.",
-          "limitations": "The latency sample covers English development audio and local WebSocket transport. Speech boundaries are detector-derived. Browser microphone capture, audible playback, and WebRTC network jitter need separate measurements. The language evaluation has ten test clips per path and uses the same recognizer for reference-speech TTS round trips. It does not establish human intelligibility or factual answer quality. Live routing uses the configured session language and requires explicit multilingual STT selection.",
+          "learning": "Device-clock playback verification and an output-preservation evaluation harness prevented silent quality regressions—rejecting a 2 s latency optimization that failed its output-preservation check.",
+          "limitations": "Measured across 9 isolated offline turns on a 4 GB laptop GPU and held-out public speech clips; Hindi remains flagged experimental at 60.7% WER.",
           "media": {
             "src": "/projects/vaak-demo.gif",
-            "alt": "vaak recorded speech input and agent audio replay",
+            "alt": "vaak offline multilingual voice agent demonstration",
             "caption": "Recorded input and agent audio replay from the vaak repository.",
             "href": "https://github.com/Utkarsh4412/vaak/blob/main/assets/demo.gif"
           }
         },
         "links": [
           {
-            "label": "Repo",
+            "label": "GitHub",
             "href": "https://github.com/Utkarsh4412/vaak"
           },
           {
@@ -145,16 +142,15 @@
         "id": "terraq",
         "number": "03",
         "title": "TerraQ",
-        "description": "Our team’s CybraneX research project showcases a hybrid quantum-classical solution for lithium and vanadium anomaly detection.",
-        "stack": "NASA EO-1 Hyperion / Python / PennyLane / 6-qubit quantum autoencoder",
+        "description": "Live backend and dataset for Li/V mineral anomaly mapping across 198-band NASA EO-1 Hyperion imagery, benchmarking classical, deep learning, and 6-qubit quantum autoencoder pipelines.",
+        "stack": "Python / PennyLane / 6-Qubit Quantum Autoencoder / NASA EO-1 Hyperion",
         "status": "Research",
-        "preview": "Team research / Mineral anomaly detection",
+        "preview": "Mineral anomaly mapping",
         "kind": "details",
-        "remaining": "My role: backend and dataset work.",
+        "remaining": "CybraneX Pvt. Ltd. industry-defined research (3-member team).",
         "details": [
-          "Our team built TerraQ to showcase the solution and problem statement from our CybraneX research: a hybrid quantum-classical pipeline for lithium and vanadium anomaly detection using NASA EO-1 Hyperion hyperspectral data and a 6-qubit quantum autoencoder.",
-          "I worked on the backend and datasets.",
-          "The pipeline reached an AUC of 0.77 on the NASA dataset and 0.82 on the Sentinel dataset."
+          "Led a 3-member team benchmarking seven classical, deep learning, and 6-qubit quantum autoencoder pipelines (PennyLane) for Li/V anomaly detection across 198-band NASA EO-1 Hyperion imagery (845 test patches), hitting 0.769 AUC (77% recall) and 0.689 zero-label AUC.",
+          "Built spatially blocked CV, leave-one-scene-out, and ablation harnesses—showing ensemble gains (+0.037 AUC, p = 0.028) and cross-scene domain shift (p = 0.608)—and shipped the live TerraQ backend and dataset for anomaly mapping."
         ],
         "links": [
           {
@@ -168,60 +164,71 @@
   "experience": {
     "number": "02",
     "title": "Experience",
-    "intro": "Research, applied engineering, and confidential client work.",
+    "intro": "Research fellowships, NLP and retrieval engineering, and applied ML systems.",
     "items": [
       {
         "role": "HPC-Quantum Computing Research Fellow",
-        "organization": "C-DAC",
-        "dates": "July 2026 to present",
-        "location": "Pune",
-        "description": "Leading research on DFT in active space embedding with VQE for hybrid HPC quantum molecular simulation. Migrated a Qiskit pipeline to Quantinuum through pytket, resolving operator mapping and qubit ordering incompatibilities. Work spans IBM, Quantinuum, and AWS Braket, with HPC cluster access. Exploring how noise affects VQE results using IBM noise models, the AWS Braket DM1 density matrix simulator, and Quantinuum noise models."
+        "organization": "Centre for Development of Advanced Computing (C-DAC)",
+        "dates": "July 2026 – Present",
+        "location": "Pune, India",
+        "description": "",
+        "bullets": [
+          "Benchmarked 200 noisy SPSA-VQE runs across 4 molecular systems (H2, H2O, O2, benzene) in PySCF/Qiskit DFT-in-active-space embedding, showing initialization shifts energy by 0.6–3.2 Ha while k-UpCCGSD cuts runtime 3.3–8.2x over UCCSD.",
+          "Engineered an energy-screened UCC ansatz-pruning and warm-start pipeline (with IIT Bombay faculty) in a DIIS DFT-embedding solver, filtering T2 and Sh/Sp excitations to cut circuit depth and CNOT count.",
+          "Orchestrated hybrid HPC/GPU and multi-QPU execution across IBM, Quantinuum (pytket), and AWS Braket (Rigetti), resolving cross-framework operator mapping and diagnosing a pass-manager noise-transpilation bug."
+        ]
       },
       {
-        "role": "Quantum Machine Learning Research Intern",
-        "organization": "CybraneX Pvt. Ltd.",
-        "dates": "October 2025 to June 2026",
+        "role": "Research Intern (NLP)",
+        "organization": "NLIP Lab, Indian Institute of Technology Hyderabad",
+        "dates": "Jan 2026 – June 2026",
+        "location": "Sangareddy, India",
+        "description": "",
+        "bullets": [
+          "Evaluated culturally adapted mathematical LLM outputs across 6 dimensions (quality, cultural relevance, language, social context, realism, coherence), identifying cross-lingual failure modes.",
+          "Engineered a dual-track academic PDF ingestion pipeline (GROBID, Docling, PyMuPDF) extracting 8 structured fields (0.683 fuzzy F1, 0.593 ROUGE-L), tables, and figures across 240 papers.",
+          "Built PostgreSQL (JSONB with 5 GIN indexes) and 5-node Neo4j citation-graph pipelines with token-aware Groq rate-limiting and circuit breakers.",
+          "Implemented hybrid dense (ChromaDB, all-MiniLM-L6-v2) and sparse (Elasticsearch + BM25) retrieval with k=60 Reciprocal Rank Fusion, LLM reranking, and single-backend fallback."
+        ]
+      },
+      {
+        "role": "AI/ML Intern",
+        "organization": "Aryahs World Infotech (OPC) Pvt. Ltd.",
+        "dates": "Dec 2025 – Jan 2026",
+        "location": "Navi Mumbai, Maharashtra",
+        "description": "",
+        "bullets": [
+          "Architected a multi-tenant WhatsApp automation engine (Node.js, Express, Baileys, Socket.IO, SQLite) with RBAC and persistent sessions for scheduled rich-media campaigns, bill reminders, and event alerts, alongside a Python/Flask & MySQL ML symptom-triage classifier via REST APIs."
+        ]
+      },
+      {
+        "role": "Researcher",
+        "organization": "CybraneX Pvt. Ltd. (Industry-Defined Research, under Faculty Mentorship)",
+        "dates": "Oct 2025 – June 2026",
         "location": "Remote",
-        "description": "Led a team building a hybrid quantum classical pipeline for lithium and vanadium anomaly detection using NASA EO-1 Hyperion and Sentinel data, including a 6 qubit quantum autoencoder, reaching an AUC of 0.77 on the NASA dataset and 0.82 on the Sentinel dataset. I worked on the backend and datasets.",
+        "description": "",
+        "bullets": [
+          "Led a 3-member team benchmarking seven classical, deep learning, and 6-qubit quantum autoencoder pipelines (PennyLane) for Li/V anomaly detection across 198-band NASA EO-1 Hyperion imagery (845 test patches), hitting 0.769 AUC (77% recall) and 0.689 zero-label AUC.",
+          "Built spatially blocked CV, leave-one-scene-out, and ablation harnesses—showing ensemble gains (+0.037 AUC, p = 0.028) and cross-scene domain shift (p = 0.608)—and shipped the live TerraQ backend and dataset for anomaly mapping."
+        ],
         "links": [
           {
             "label": "TerraQ Live",
             "href": "https://terra-q-seven.vercel.app/"
           }
         ]
-      },
-      {
-        "role": "Research Intern (NLP)",
-        "organization": "NLIP Lab, IIT Hyderabad",
-        "dates": "January to June 2026",
-        "location": "Sangareddy",
-        "description": "Evaluated culturally adapted mathematical content for quality, language, cultural relevance, social context, realism, and coherence. Built an academic-paper retrieval pipeline using RAG, ChromaDB, Elasticsearch, and Sentence Transformers. Used Docling and PostgreSQL for document parsing and structured storage, implemented citation graph embeddings, and evaluated hybrid dense and sparse retrieval."
-      },
-      {
-        "role": "AI/ML Intern",
-        "organization": "Aryahs World Infotech",
-        "dates": "December 2025 to January 2026",
-        "location": "Navi Mumbai",
-        "description": "Developed WhatsApp automation with job scheduling and privacy controls for the marketing team, an ML-based symptom classifier, and context-aware email generation. Contributed product features using Python, Flask, MySQL, and JavaScript, with dataset work, testing, and Agile sprint collaboration."
-      },
-      {
-        "role": "Freelance",
-        "organization": "Confidential clients under NDA",
-        "dates": "",
-        "location": "",
-        "description": "Production websites and two Android apps, deployed under NDA. One is still being scaled."
       }
     ]
   },
   "research": {
     "number": "03",
     "title": "Research",
-    "intro": "Current research and paper presentation work.",
+    "intro": "Applied research outputs and conference paper selection.",
     "items": [
       {
         "name": "TerraQ",
-        "label": "Research output",
-        "description": "Our team built TerraQ to showcase the CybraneX research solution and problem statement.",
+        "label": "Research output — CybraneX Pvt. Ltd.",
+        "description": "Backend and dataset for Li/V mineral anomaly mapping across 198-band NASA EO-1 Hyperion imagery (845 test patches), hitting 0.769 AUC (77% recall) and 0.689 zero-label AUC.",
         "status": "Research",
         "links": [
           {
@@ -231,15 +238,9 @@
         ]
       },
       {
-        "name": "E2 Calonics 25",
-        "label": "Paper presentation selection",
-        "description": "Selected for paper presentation on a machine-learning approach to irrigation optimization using environmental parameters.",
-        "status": "Research"
-      },
-      {
-        "name": "Manuscript submitted",
-        "label": "",
-        "description": "Submitted for peer review; decision pending.",
+        "name": "E² Calonics’25",
+        "label": "Paper selection",
+        "description": "Selected paper at E² Calonics’25.",
         "status": "Research"
       }
     ]
@@ -247,98 +248,91 @@
   "education": {
     "number": "04",
     "title": "Education",
-    "intro": "Formal study and certifications.",
-    "degree": "B.Tech in Electronics and Computer Science",
+    "intro": "Undergraduate engineering degree.",
+    "degree": "B.Tech in Electronics and Computer Science Engineering",
     "institution": "Shah and Anchor Kutchhi Engineering College",
-    "location": "Mumbai",
-    "dates": "September 2023 to 2027 expected",
-    "cgpa": "CGPA 8.17 out of 10",
+    "location": "Mumbai, Maharashtra",
+    "dates": "Sept 2023 – 2027 (Expected)",
+    "cgpa": "CGPA: 8.17/10.0",
     "certificationsLabel": "Certifications",
-    "certifications": [
-      "Linux Essentials (Cisco Networking Academy)",
-      "Embedded System Developer (AICTE Virtual Internship, Eduskills Foundation)"
-    ]
+    "certifications": []
   },
   "achievements": {
     "number": "05",
-    "title": "Achievements",
-    "intro": "Hackathon outcomes, paper selection, and leadership.",
+    "title": "Awards & Hackathon Experience",
+    "intro": "Hackathon finals and paper selection.",
     "items": [
       {
-        "name": "Innovate a thon, IIT (ISM) Dhanbad, Concetto 25",
-        "description": "Finalist with Reloop, an AI driven circular economy platform."
+        "name": "Innovate-a-thon (IIT ISM)",
+        "description": "Finalist"
       },
       {
-        "name": "HackWithUttarPradesh 25",
-        "description": "Finalist with an IoT and ML smart irrigation system."
+        "name": "HackWithUttarPradesh ’25",
+        "description": "Finalist"
       },
       {
-        "name": "HackSetu 1.0, Amity University Gwalior",
-        "description": "Grand finale with an AI and IoT irrigation prototype using real time sensor data."
+        "name": "HackSetu 1.0",
+        "description": "Grand Finale"
       },
       {
-        "name": "E2 Calonics 25",
-        "description": "Paper presentation selection."
-      },
-      {
-        "name": "ISRC",
-        "description": "Led 12 campus ambassadors."
+        "name": "E² Calonics’25",
+        "description": "Paper Selection"
       }
     ]
   },
   "skills": {
     "number": "06",
     "title": "Skills",
-    "intro": "Tools and methods used across research and engineering.",
+    "intro": "Core stack across retrieval, AI/ML systems, data infrastructure, and quantum computing.",
     "items": [
       {
+        "name": "AI & Retrieval",
+        "description": "NLP, Retrieval-Augmented Generation (RAG), Information Retrieval, Hybrid Search, BM25, Reranking, LLM Evaluation"
+      },
+      {
         "name": "Languages",
-        "description": "Python, C, C++, JavaScript, TypeScript."
+        "description": "Python, C, C++, JavaScript, TypeScript"
       },
       {
-        "name": "AI, ML & retrieval",
-        "description": "Machine learning, NLP, information retrieval, RAG, AI evaluation, model evaluation, Sentence Transformers, TensorFlow, Keras, scikit-learn, OpenCV, Hugging Face, Ollama, Silero v6, Moonshine, Faster-Whisper, Kokoro."
+        "name": "Frameworks & Libraries",
+        "description": "FastAPI, Flask, React, Sentence Transformers, Scikit-learn, TensorFlow"
       },
       {
-        "name": "Data & search",
-        "description": "NumPy, Pandas, Matplotlib, data preprocessing, Docling, MySQL, PostgreSQL, MongoDB, ChromaDB, Elasticsearch, Qdrant, BM25."
+        "name": "Data & Infrastructure",
+        "description": "PostgreSQL, MySQL, MongoDB, Qdrant, ChromaDB, Elasticsearch, Docker, Git"
       },
       {
-        "name": "Web & tools",
-        "description": "FastAPI, Flask, Node.js, React.js (JSX), FastRTC, Gradio, WebRTC, WebSocket, Docker, Git, VS Code, XAMPP."
-      },
-      {
-        "name": "Quantum computing",
-        "description": "Qiskit, pytket, PennyLane; VQE, DFT-in-active-space embedding, and hybrid quantum-classical workflows."
+        "name": "Quantum Computing",
+        "description": "Qiskit, pytket, PennyLane, VQE; IBM and Quantinuum QPUs, Rigetti via AWS Braket"
       }
     ]
   },
   "now": {
     "number": "07",
     "title": "Now",
-    "intro": "Current research and projects still in development.",
+    "intro": "Active research fellowship and engineering work.",
     "hint": "Scroll to follow the work",
     "previous": "Previous item",
     "next": "Next item",
     "position": "Current item",
     "items": [
       {
-        "title": "DFT embedding with VQE",
-        "description": "At C-DAC, integrating classical DFT with quantum solvers through active-space embedding for hybrid HPC-quantum molecular simulation.",
+        "title": "HPC-Quantum Simulation at C-DAC",
+        "description": "Benchmarking SPSA-VQE runs in PySCF/Qiskit DFT-in-active-space embedding, pruning UCC ansatzes with IIT Bombay faculty, and orchestrating multi-QPU workflows across IBM, Quantinuum, and AWS Braket.",
         "status": "In progress",
         "remaining": ""
       },
       {
-        "title": "Litmus",
-        "description": "Developing the RAG evaluation workbench across classic, graph, and agentic strategies, with citation validation and configuration-aware comparisons.",
-        "status": "In progress",
-        "remaining": "What remains: measure dense, hybrid, and reranked retrieval, calibrate the judge against human ratings, and repair the interactive comparison view."
+        "title": "Litmus: RAG Evaluation Platform",
+        "description": "Benchmarking retrieval pipelines over HotpotQA with paired bootstrap 95% confidence intervals, nDCG@10 and Recall@10 regression gates, and exact-match audit tooling.",
+        "status": "Shipped",
+        "remaining": ""
       },
       {
-        "title": "vaak",
-        "description": "Continuing work on local multilingual voice conversations, with streaming audio, session isolation, and interruption handling.",
-        "status": "In progress",
-        "remaining": "What remains: live end to end latency measurements with real speech, text to speech, and language models running together, spoken language identification from audio, and a decision on native Marathi speech and GPU acceleration."
+        "title": "vaak: Local Multilingual Voice Agent",
+        "description": "Offline full-duplex voice agent on a 4 GB laptop GPU with sub-second barge-in cancellation and a reproducible held-out speech evaluation harness.",
+        "status": "Shipped",
+        "remaining": ""
       }
     ]
   },
@@ -352,14 +346,15 @@
     "number": "08",
     "title": "Start a conversation.",
     "email": "utkarshtiwari4412@gmail.com",
+    "phone": "+91 9082381573",
     "social": "LinkedIn",
     "note": "Panvel, Navi Mumbai, India",
     "wordmark": "UTKARSH TIWARI",
     "wordmarkLabel": "Utkarsh Sarvjeet Tiwari",
-    "copyright": "© 2026 Utkarsh Tiwari",
+    "copyright": "© 2026 Utkarsh Sarvjeet Tiwari",
     "socialHref": "https://www.linkedin.com/in/utkarsh-tiwari-45813728b/",
     "github": "GitHub",
-    "githubHref": "https://github.com/utkarsh18115-create/Utkarsh",
-    "cvHref": "/Utkarsh_Tiwari_CV.pdf"
+    "githubHref": "https://github.com/Utkarsh4412",
+    "cvHref": "/CV_Utkarsh_Tiwari.pdf"
   }
 }
